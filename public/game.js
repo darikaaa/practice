@@ -2,7 +2,7 @@ const ROUNDS = 5;
 const screens = ['start-screen', 'game-screen', 'final-screen'];
 const byId = id => document.getElementById(id);
 
-let deck, round, total, guess, current, loaded;
+let deck, round, total, guess, current, loaded, results;
 let viewer, map, layer;
 
 function showScreen(name) {
@@ -54,6 +54,7 @@ async function startGame() {
   }
   round = 0;
   total = 0;
+  results = [];
   byId('score').textContent = 0;
   showScreen('game-screen');
   init();
@@ -106,6 +107,7 @@ async function answer() {
   const { distance, points } = result;
   const real = L.latLng(result.lat, result.lng);
   total += points;
+  results.push({ distance, points });
   byId('score').textContent = total;
 
   const shown = L.latLng(real.lat, real.lng + 360 * Math.round((guess.lng - real.lng) / 360));
@@ -125,6 +127,11 @@ function nextRound() {
   round++;
   if (round < ROUNDS) return startRound();
   byId('total').textContent = total;
+  byId('summary').replaceChildren(...results.map(({ distance, points }) => {
+    const li = document.createElement('li');
+    li.textContent = `${(distance / 1000).toFixed(1)} км, очки: ${points}`;
+    return li;
+  }));
   showScreen('final-screen');
 }
 
