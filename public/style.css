@@ -11,8 +11,6 @@ body { margin: 0; font-family: system-ui, sans-serif; background: var(--sea); co
 button, input { font: inherit; padding: .7rem 1rem; border: 0; border-radius: 6px; }
 button { background: var(--pin); color: var(--sea); font-weight: 700; cursor: pointer; }
 button:disabled { opacity: .5; cursor: default; }
-#score-form { display: flex; flex-wrap: wrap; gap: .5rem; }
-#player-name { flex: 1; }
 
 #game-screen { position: relative; height: 100vh; overflow: hidden; }
 #panorama { width: 100%; height: 100%; background: #234950; }
