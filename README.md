@@ -1,4 +1,4 @@
-# Угадай место
+# Где это?
 
 Веб-игра в духе GeoGuessr: игрок осматривает уличную панораму и отмечает на карте место, где она снята.
 
@@ -27,20 +27,15 @@
    npm install
    ```
 
-2. Получите клиентский токен на https://www.mapillary.com/dashboard/developers.
-3. Создайте файл `public/config.js`:
-
-   ```js
-   const MAPILLARY_TOKEN = 'ваш_токен';
-   ```
-
-4. Запустите сервер:
+2. Запустите сервер:
 
    ```
    node server.js
    ```
 
-5. Откройте http://localhost:3000.
+3. Откройте http://localhost:3000.
+
+Токен Mapillary уже указан в `public/config.js`. Чтобы заменить его на свой, получите клиентский токен на https://www.mapillary.com/dashboard/developers.
 
 ## Структура проекта
 
@@ -50,7 +45,7 @@ data/locations.json  список локаций
 public/index.html    разметка трёх экранов
 public/style.css     стили
 public/game.js       логика игры в браузере
-public/config.js     токен Mapillary (не хранится в репозитории)
+public/config.js     токен Mapillary
 ```
 
 ## API
