@@ -26,14 +26,19 @@
    ```
    npm install
    ```
+   Если PowerShell сообщает, что выполнение сценариев отключено, используйте
 
-2. Запустите сервер:
+   ```
+   npm.cmd install
+   ```
+   
+3. Запустите сервер:
 
    ```
    node server.js
    ```
 
-3. Откройте http://localhost:3000.
+4. Откройте http://localhost:3000.
 
 Токен Mapillary уже указан в `public/config.js`. Чтобы заменить его на свой, получите клиентский токен на https://www.mapillary.com/dashboard/developers.
 
